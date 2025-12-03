@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление элементами</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --danger: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button i {
+            font-size: 18px;
+        }
+        
+        .btn-create {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-update {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-cancel {
+            background-color: var(--gray);
+            color: white;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        th {
+            background-color: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        tr:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+        
+        .edit-btn {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .delete-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .status {
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            opacity: 0.8;
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Управление элементами</h1>
+            <p class="description">Добавляйте, редактируйте и удаляйте элементы через интуитивный интерфейс</p>
+        </header>
+        
+        <div class="app-container">
+            <section class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-plus-circle"></i> Форма элемента
+                </h2>
+                <form id="itemForm">
+                    <input type="hidden" id="itemId">
+                    
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-heading"></i> Название</label>
+                        <input type="text" id="name" placeholder="Введите название" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description"><i class="fas fa-align-left"></i> Описание</label>
+                        <textarea id="description" placeholder="Введите описание" required></textarea>
+                    </div>
+                    
+                    <div class="buttons">
+                        <button type="submit" class="btn-create" id="createBtn">
+                            <i class="fas fa-plus"></i> Создать
+                        </button>
+                        <button type="button" class="btn-update hidden" id="updateBtn">
+                            <i class="fas fa-edit"></i> Изменить
+                        </button>
+                        <button type="button" class="btn-cancel hidden" id="cancelBtn">
+                            <i class="fas fa-times"></i> Отмена
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="statusMessage" class="status hidden"></div>
+            </section>
+            
+            <section class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-list"></i> Список элементов
+                </h2>
+                <div class="buttons">
+                    <button class="btn-create" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Обновить список
+                    </button>
+                </div>
+                
+                <div id="tableContainer">
+                    <table id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Описание</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <!-- Данные будут загружены здесь -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="emptyState" class="empty-state hidden">
+                        <i class="fas fa-inbox"></i>
+                        <h3>Нет элементов</h3>
+                        <p>Добавьте первый элемент с помощью формы слева</p>
+                    </div>
+                    
+                    <div id="loadingState" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Загрузка данных...</p>
+                    </div>
+                </div>
+                
+                <div id="tableStatus" class="status hidden"></div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Веб-интерфейс для работы с API &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // Базовый URL API - замените на ваш реальный URL
+        const API_BASE_URL = 'https://jsonplaceholder.typicode.com';
+        
+        // Элементы DOM
+        const itemForm = document.getElementById('itemForm');
+        const itemIdInput = document.getElementById('itemId');
+        const nameInput = document.getElementById('name');
+        const descriptionInput = document.getElementById('description');
+        const createBtn = document.getElementById('createBtn');
+        const updateBtn = document.getElementById('updateBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const itemsTableBody = document.getElementById('itemsTableBody');
+        const statusMessage = document.getElementById('statusMessage');
+        const tableStatus = document.getElementById('tableStatus');
+        const emptyState = document.getElementById('emptyState');
+        const loadingState = document.getElementById('loadingState');
+        const itemsTable = document.getElementById('itemsTable');
+        
+        // Текущий режим (создание или редактирование)
+        let isEditMode = false;
+        
+        // Загрузка элементов при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            loadItems();
+        });
+        
+        // Обработчик отправки формы
+        itemForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (isEditMode) {
+                updateItem();
+            } else {
+                createItem();
+            }
+        });
+        
+        // Обработчик кнопки "Отмена"
+        cancelBtn.addEventListener('click', resetForm);
+        
+        // Обработчик кнопки "Обновить список"
+        refreshBtn.addEventListener('click', loadItems);
+        
+        // Функция загрузки списка элементов
+        function loadItems() {
+            showLoadingState();
+            
+            // Имитация работы с API
+            setTimeout(() => {
+                // В реальном приложении здесь будет fetch запрос
+                // fetch(`${API_BASE_URL}/posts?_limit=5`)
+                
+                // Для демонстрации используем mock данные
+                const mockData = [
+                    { id: 1, title: 'Первый элемент', body: 'Описание первого элемента' },
+                    { id: 2, title: 'Второй элемент', body: 'Описание второго элемента' },
+                    { id: 3, title: 'Третий элемент', body: 'Описание третьего элемента' }
+                ];
+                
+                renderItems(mockData);
+                hideLoadingState();
+                showTableStatus('Данные успешно загружены', 'success');
+                setTimeout(() => hideTableStatus(), 3000);
+            }, 1000);
+        }
+        
+        // Функция отображения элементов в таблице
+        function renderItems(items) {
+            itemsTableBody.innerHTML = '';
+            
+            if (items.length === 0) {
+                itemsTable.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            itemsTable.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            
+            items.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.id}</td>
+                    <td>${item.title}</td>
+                    <td>${item.body}</td>
+                    <td class="actions">
+                        <button class="action-btn edit-btn" data-id="${item.id}">
+                            <i class="fas fa-edit"></i> Изменить
+                        </button>
+                        <button class="action-btn delete-btn" data-id="${item.id}">
+                            <i class="fas fa-trash"></i> Удалить
+                        </button>
+                    </td>
+                `;
+                itemsTableBody.appendChild(row);
+            });
+            
+            // Добавляем обработчики для кнопок "Изменить" и "Удалить"
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    editItem(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    deleteItem(id);
+                });
+            });
+        }
+        
+        // Функция создания нового элемента
+        function createItem() {
+            const newItem = {
+                title: nameInput.value,
+                body: descriptionInput.value,
+                userId: 1
+            };
+            
+            showStatus('Создание элемента...', '');
+            
+            // Имитация API запроса
+            setTimeout(() => {
+                // В реальном приложении:
+                // fetch(`${API_BASE_URL}/posts`, {
+                //     method: 'POST',
+                //     headers: { 'Content-Type': 'application/json' },
+                //     body: JSON.stringify(newItem)
+                // })
+                
+                showStatus('Элемент успешно создан', 'success');
+                resetForm();
+                loadItems();
+            }, 1000);
+        }
+        
+        // Функция редактирования элемента
+        function editItem(id) {
+            showStatus('Загрузка данных элемента...', '');
+            
+            // Имитация API запроса
+            setTimeout(() => {
+                // В реальном приложении:
+                // fetch(`${API_BASE_URL}/posts/${id}`)
+                
+                // Mock данные для демонстрации
+                const mockItem = {
+                    id: id,
+                    title: `Элемент ${id}`,
+                    body: `Описание элемента ${id}`
+                };
+                
+                // Заполняем форму данными элемента
+                itemIdInput.value = mockItem.id;
+                nameInput.value = mockItem.title;
+                descriptionInput.value = mockItem.body;
+                
+                // Переключаемся в режим редактирования
+                switchToEditMode();
+                showStatus('Данные загружены для редактирования', 'success');
+            }, 800);
+        }
+        
+        // Функция обновления элемента
+        function updateItem() {
+            const id = itemIdInput.value;
+            const updatedItem = {
+                id: id,
+                title: nameInput.value,
+                body: descriptionInput.value,
+                userId: 1
+            };
+            
+            showStatus('Обновление элемента...', '');
+            
+            // Имитация API запроса
+            setTimeout(() => {
+                // В реальном приложении:
+                // fetch(`${API_BASE_URL}/posts/${id}`, {
+                //     method: 'PUT',
+                //     headers: { 'Content-Type': 'application/json' },
+                //     body: JSON.stringify(updatedItem)
+                // })
+                
+                showStatus('Элемент успешно обновлен', 'success');
+                resetForm();
+                loadItems();
+            }, 1000);
+        }
+        
+        // Функция удаления элемента
+        function deleteItem(id) {
+            if (!confirm('Вы уверены, что хотите удалить этот элемент?')) {
+                return;
+            }
+            
+            showTableStatus('Удаление элемента...', '');
+            
+            // Имитация API запроса
+            setTimeout(() => {
+                // В реальном приложении:
+                // fetch(`${API_BASE_URL}/posts/${id}`, { method: 'DELETE' })
+                
+                showTableStatus('Элемент успешно удален', 'success');
+                loadItems();
+            }, 800);
+        }
+        
+        // Функция переключения в режим редактирования
+        function switchToEditMode() {
+            isEditMode = true;
+            createBtn.classList.add('hidden');
+            updateBtn.classList.remove('hidden');
+            cancelBtn.classList.remove('hidden');
+        }
+        
+        // Функция сброса формы
+        function resetForm() {
+            itemForm.reset();
+            itemIdInput.value = '';
+            isEditMode = false;
+            createBtn.classList.remove('hidden');
+            updateBtn.classList.add('hidden');
+            cancelBtn.classList.add('hidden');
+            hideStatus();
+        }
+        
+        // Функции для отображения статуса
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = 'status';
+            if (type) {
+                statusMessage.classList.add(type);
+            }
+            statusMessage.classList.remove('hidden');
+        }
+        
+        function hideStatus() {
+            statusMessage.classList.add('hidden');
+        }
+        
+        function showTableStatus(message, type) {
+            tableStatus.textContent = message;
+            tableStatus.className = 'status';
+            if (type) {
+                tableStatus.classList.add(type);
+            }
+            tableStatus.classList.remove('hidden');
+        }
+        
+        function hideTableStatus() {
+            tableStatus.classList.add('hidden');
+        }
+        
+        function showLoadingState() {
+            loadingState.classList.remove('hidden');
+            itemsTable.classList.add('hidden');
+            emptyState.classList.add('hidden');
+        }
+        
+        function hideLoadingState() {
+            loadingState.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
